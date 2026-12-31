@@ -13,7 +13,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -o MocoLauncher.zip && cd MocoLauncher && gradle assembleDebug
+      - run: |
+          unzip -o MocoLauncher.zip
+          cd MocoLauncher
+          sed -i 's/rendertheme.internal.MapsforgeThemes/rendertheme.InternalRenderTheme/;s/MapsforgeThemes.DEFAULT/InternalRenderTheme.DEFAULT/' app/src/main/java/pk/moco/launcher/Main.java
+          gradle assembleDebug
       - run: gh release create v${{ github.run_number }} MocoLauncher/app/build/outputs/apk/debug/app-debug.apk
         env:
           GH_TOKEN: ${{ github.token }}
